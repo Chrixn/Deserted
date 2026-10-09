@@ -3,6 +3,11 @@ using UnityEngine.InputSystem;
 
 public class Camera_Movement : MonoBehaviour
 {
+
+    //bekijk notion document voor uitleg over alles hieronder
+    //aangemaakt na dit script dus te lazy voor comments weg te halen
+
+
     //dit zorgt ervoor dat de opties hieronder beschikbaar zijn om aan te passen in unity zelf
     //en niet in dit script hele tijd
     [SerializeField]
@@ -26,7 +31,7 @@ public class Camera_Movement : MonoBehaviour
         //zorgt ervoor dat de x input gemultiplied word met de sensitivity
         //dellta time is gwn een ding dat meot gebeuren zodat het fdar blijft op lagere en hogere fps
         //transform.rotate is hier gwn ontohuden wat het doet lol
-        transform.Rotate(Vector3.up, _mouseInput.x * _sensitivity * Time.deltaTime);
+        transform.Rotate(Vector3.up, _mouseInput.x * _sensitivity);
 
         //zelfde ma nu met pitch/yaw
         _pitch -= _mouseInput.y * _sensitivity * Time.deltaTime;
@@ -36,7 +41,7 @@ public class Camera_Movement : MonoBehaviour
         transform.localEulerAngles = new Vector3(-_pitch, transform.localEulerAngles.y, 0f);
     }
     //0 idee wat het doet again opzoeken
-    public void OnMouseMove(InputAction.CallbackContext context)
+    public void OnLook(InputAction.CallbackContext context)
     {
         _mouseInput = context.ReadValue<Vector2>();
     }
