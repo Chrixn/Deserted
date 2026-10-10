@@ -64,6 +64,6 @@ Assets/
 ## Team
 
 - **Christian** ([@Chrixn](https://github.com/Chrixn))
-- - **Ariana** ([@Chrixn](https://github.com/ariananf))
+- **Ariana** ([@Ariananf](https://github.com/ariananf))
 
 
