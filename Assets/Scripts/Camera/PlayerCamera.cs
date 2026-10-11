@@ -1,15 +1,19 @@
-using UnityEngine;
-using System.Collections.Generic;
 using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class PlayerCamera : MonoBehaviour 
+public class PlayerCamera : MonoBehaviour
 {
-   //2 floats voor sensitivty
-    public float sensX,sensY;
+    //vector 2 maken voor de sens
+    private Vector2 _mouseInput;
+    //2 floats voor sensitivty
+    public float sensX, sensY;
     //voor player orentation
     public Transform orientation;
-    float xRotation,yRotation;
-    
+    float xRotation, yRotation;
+
     private void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -21,19 +25,23 @@ public class PlayerCamera : MonoBehaviour
         float mouseX, mouseY;
 
         //mouse input krijgen
-        mouseX = Input.GetAxisRaw("Mouse X") * Time.deltaTime * sensX;
-        mouseY = Input.GetAxisRaw("Mouse Y") * Time.deltaTime * sensY;
+        mouseX = _mouseInput.x;
+        mouseY = _mouseInput.y;
 
         //van elkaar aftrekken
         yRotation += mouseX;
         xRotation -= mouseY;
+
         //max zetten voor omhoog en omlaag kijken
-        xRotation = Mathf.Clamp(xRotation,-90f, 90f);
+        xRotation = Mathf.Clamp(xRotation, -90f, 90f);
 
         //rotatie van camera en orentatie 
         transform.rotation = Quaternion.Euler(xRotation, yRotation, 0);
         orientation.rotation = Quaternion.Euler(0, yRotation, 0);
 
     }
-        
+    public void OnLook(InputAction.CallbackContext context)
+    {
+        _mouseInput = context.ReadValue<Vector2>();
+    }
 }
