@@ -12,12 +12,13 @@ public class PlayerCamera : MonoBehaviour
     //voor player orentation
     public Transform orientation;
     float xRotation, yRotation;
-
+    //bij starten
     private void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
+    //elke frame word dit gedaan
     private void Update()
     {
         //variabelen
