@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -25,8 +24,8 @@ public class PlayerCamera : MonoBehaviour
         float mouseX, mouseY;
 
         //mouse input krijgen
-        mouseX = _mouseInput.x;
-        mouseY = _mouseInput.y;
+        mouseX = _mouseInput.x * sensX;
+        mouseY = _mouseInput.y * sensY;
 
         //van elkaar aftrekken
         yRotation += mouseX;

@@ -508,8 +508,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57653e183172c9844ad36a6acfc3fc52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
-  sensX: 0.1
-  sensY: 0.3
+  sensX: 0.05
+  sensY: 0.1
   orientation: {fileID: 1843908855}
 --- !u!114 &1054484094
 MonoBehaviour:
