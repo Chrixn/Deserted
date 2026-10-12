@@ -1,18 +1,25 @@
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     //vectors aanmaken voor de movement
     Vector2 _keyInput;
+
+    //visable maken in de unity editor
     //2 floats voor de directions 
-    public float speed;
+    public float speed, jumpForce, speedForce;
+
+    //om te checken als player de grond raakt voor jump
+    private bool _isGrounded;
+
     public Transform orientation;
+
     //voor de body te bewegen
     Rigidbody rb;
+
     public void Start()
     {
+        speedForce = speed;
         //rigidbody koppelen aan variabeln
         rb = GetComponent<Rigidbody>();
     }
@@ -28,10 +35,9 @@ public class PlayerMovement : MonoBehaviour
         rightMove = orientation.right * _keyInput.x;
 
         //movedirection 
-        moveDirection = forwardMove + rightMove;
-
+        moveDirection = (forwardMove + rightMove).normalized;
         //speed bepalen
-        moveDirection *= speed;
+        moveDirection *= speedForce;
 
         //doorgeven aan rb
         rb.linearVelocity = new Vector3(moveDirection.x, rb.linearVelocity.y, moveDirection.z);
@@ -40,13 +46,38 @@ public class PlayerMovement : MonoBehaviour
     {
         _keyInput = context.ReadValue<Vector2>();
     }
+    //functie voor te checken als player de grond wel raakt
+    private void OnCollisionStay(Collision collision)
+    {
+        if (collision.contacts[0].normal.y > 0.5f)
+        {
+            _isGrounded = true;
+        }
+    }
+    private void OnCollisionExit(Collision collision)
+    {
+        _isGrounded = false;
+    }
     public void OnJump(InputAction.CallbackContext context)
     {
         //als de action performed dan spring omhoog met een kracht van 5
-        if (context.performed)
+        if (context.performed && _isGrounded)
         {
             // kracht van 5 toepassen op de rigidbody in de y richting
-            rb.AddForce(Vector3.up * 5, ForceMode.Impulse);
+            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+        }
+    }
+    public void OnSprint(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            //speed times de jump speed doen, ook weer visable maken in inspector maakt makkelijker
+            speedForce = speed * 2;
+        }
+        //als de key word losgelaten
+        else if (context.canceled)
+        {
+            speedForce = speed;
         }
     }
 }
