@@ -20,7 +20,7 @@ public class PlayerMovement : MonoBehaviour
     {
         //vector 3 voor movement
         //vector moet altijd 3 zijn bij movements want 3 cordinaten
-        Vector3 moveDirection,forwardMove,rightMove;
+        Vector3 moveDirection, forwardMove, rightMove;
 
         //forward
         forwardMove = orientation.forward * _keyInput.y;
@@ -34,10 +34,19 @@ public class PlayerMovement : MonoBehaviour
         moveDirection *= speed;
 
         //doorgeven aan rb
-        rb.linearVelocity = new Vector3(moveDirection.x,rb.linearVelocity.y,moveDirection.z);
+        rb.linearVelocity = new Vector3(moveDirection.x, rb.linearVelocity.y, moveDirection.z);
     }
     public void OnMove(InputAction.CallbackContext context)
     {
         _keyInput = context.ReadValue<Vector2>();
+    }
+    public void OnJump(InputAction.CallbackContext context)
+    {
+        //als de action performed dan spring omhoog met een kracht van 5
+        if (context.performed)
+        {
+            // kracht van 5 toepassen op de rigidbody in de y richting
+            rb.AddForce(Vector3.up * 5, ForceMode.Impulse);
+        }
     }
 }
