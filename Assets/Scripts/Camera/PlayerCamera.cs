@@ -1,9 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerCamera : MonoBehaviour
+//monobehaviour nog aanpassen naar Isowner script
+public class PlayerCamera : NetworkBehaviour
 {
     //vector 2 maken voor de sens
     private Vector2 _mouseInput;
@@ -13,14 +15,27 @@ public class PlayerCamera : MonoBehaviour
     public Transform orientation;
     float xRotation, yRotation;
     //bij starten
-    private void Start()
+    public override void OnNetworkSpawn()
     {
+        if (!IsOwner)
+        {
+            //zet camera en audio listeners uit voor players die niet owner zijn
+            //fixt de warnings waren geen ererors
+            GetComponent<Camera>().enabled = false;
+            GetComponent<AudioListener>().enabled = false;
+
+            return;
+        }
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
     //elke frame word dit gedaan
     private void Update()
     {
+        if (!IsOwner)
+        {
+            return;
+        }
         //variabelen
         float mouseX, mouseY;
 

@@ -1,6 +1,7 @@
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : NetworkBehaviour
 {
     //vectors aanmaken voor de movement
     Vector2 _keyInput;
@@ -17,14 +18,26 @@ public class PlayerMovement : MonoBehaviour
     //voor de body te bewegen
     Rigidbody rb;
 
-    public void Start()
+    //on network spawn ipv start 
+    public override void OnNetworkSpawn()
     {
+        //check als owner is
+        if (!IsOwner)
+        {
+            //zet playerinput uit van andere player als je niet owner bent
+            return;
+        }
+        GetComponent<PlayerInput>().enabled = true;
         speedForce = speed;
         //rigidbody koppelen aan variabeln
         rb = GetComponent<Rigidbody>();
     }
     public void FixedUpdate()
     {
+        if (!IsOwner)
+        {
+            return;
+        }
         //vector 3 voor movement
         //vector moet altijd 3 zijn bij movements want 3 cordinaten
         Vector3 moveDirection, forwardMove, rightMove;
