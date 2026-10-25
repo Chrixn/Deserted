@@ -1,16 +1,25 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
-public class NewMonoBehaviourScript : MonoBehaviour
+public class Interactor : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public float interactRange = 3f;
+    public void OnInteract(InputAction.CallbackContext context)
     {
+        if (!context.performed) return;
         
-    }
+        //raycast
+        Ray ray = new Ray(transform.position, transform.forward);
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        if (Physics.Raycast(ray,out RaycastHit hit,interactRange))
+        {
+            IInteractable interactable = hit.collider.GetComponent<IInteractable>();
+
+            if (interactable != null && interactable.canInteract())
+            {
+                interactable.Interact(this);
+            }
+        }
     }
 }

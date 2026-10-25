@@ -5,10 +5,14 @@ public class StoneInteraction : MonoBehaviour, IInteractable
     private bool _pickedUp = false;
     public bool canInteract()
     {
-        throw new System.NotImplementedException();
+        return !_pickedUp;
     }
 
-    public bool Interact(IInteractable interactor)
+    public bool Interact(Interactor interactor)
     {
+        Debug.Log("Steen opgepakt!");
+        _pickedUp = true;
+        Destroy(gameObject);
+        return true;
     }
 }
