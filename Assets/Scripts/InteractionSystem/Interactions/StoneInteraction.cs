@@ -10,7 +10,6 @@ public class StoneInteraction : MonoBehaviour, IInteractable
 
     public bool Interact(Interactor interactor)
     {
-        Debug.Log("Steen opgepakt!");
         _pickedUp = true;
         Destroy(gameObject);
         return true;

@@ -11,7 +11,6 @@ public class Interactor : MonoBehaviour
         
         //raycast
         Ray ray = new Ray(transform.position, transform.forward);
-
         if (Physics.Raycast(ray,out RaycastHit hit,interactRange))
         {
             IInteractable interactable = hit.collider.GetComponent<IInteractable>();
