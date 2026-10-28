@@ -9,7 +9,8 @@ public class NetworkManagerUI : MonoBehaviour
     [SerializeField] private Button clientBtn;
     private void Awake()
     {
-        //delegates (nog zoeken)
+        // () => { ... } is een lambda (naamloze functie) en tegelijk een delegate.
+        // Uitleg staat in Notion: Unity > "Knoppen om te hosten en joinen".
         serverBtn.onClick.AddListener(() =>
         {
         NetworkManager.Singleton.StartServer();
