@@ -8,6 +8,7 @@ using UnityEngine.UI;
 
 public class Inventory : MonoBehaviour
 {
+
     public ItemSO woodItem;
     public ItemSO stoneItem;
     public GameObject hotbarObj;
@@ -35,12 +36,11 @@ public class Inventory : MonoBehaviour
     //update!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     void Update()
     {
-       
-        if (Keyboard.current.eKey.wasPressedThisFrame)
+       if (Input.GetKeyDown(KeyCode.Tab))
         {
             container.SetActive(!container.activeInHierarchy);
-            //if else statements but shorter
-            Cursor.lockState=Cursor.lockState == CursorLockMode.Locked ? CursorLockMode.None : CursorLockMode.Locked;
+            //quicker way of saying if else if 
+            Cursor.lockState = Cursor.lockState == CursorLockMode.Locked ? CursorLockMode.None : CursorLockMode.Locked;
             Cursor.visible = !Cursor.visible;
         }
 
