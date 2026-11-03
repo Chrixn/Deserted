@@ -14,6 +14,7 @@ public class PlayerCamera : NetworkBehaviour
     //voor player orentation
     public Transform orientation;
     float xRotation, yRotation;
+
     //bij starten
     public override void OnNetworkSpawn()
     {

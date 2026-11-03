@@ -1,6 +1,9 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Assertions.Must;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 public class Inventory : MonoBehaviour
@@ -12,6 +15,8 @@ public class Inventory : MonoBehaviour
     public GameObject container;
 
     public Image dragIcon;
+
+    
 
     private List<Slot> inventorySlots = new List<Slot>();
     private List<Slot> hotbarSlots = new List<Slot>();
@@ -27,7 +32,7 @@ public class Inventory : MonoBehaviour
         allSlots.AddRange(inventorySlots);
         allSlots.AddRange(hotbarSlots);
     }
-    //update
+    //update!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     void Update()
     {
        
@@ -38,7 +43,8 @@ public class Inventory : MonoBehaviour
             Cursor.lockState=Cursor.lockState == CursorLockMode.Locked ? CursorLockMode.None : CursorLockMode.Locked;
             Cursor.visible = !Cursor.visible;
         }
-        
+
+
         StartDrag();
         UpdateDragItemPosition();
         EndDrag();
@@ -176,4 +182,5 @@ public class Inventory : MonoBehaviour
             dragIcon.transform.position = Input.mousePosition;
         }
     }
+    
 }
