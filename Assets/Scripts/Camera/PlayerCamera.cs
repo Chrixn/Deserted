@@ -14,6 +14,7 @@ public class PlayerCamera : NetworkBehaviour
     //voor player orentation
     public Transform orientation;
     float xRotation, yRotation;
+    public bool canLook = true;
 
     //bij starten
     public override void OnNetworkSpawn()
@@ -24,17 +25,23 @@ public class PlayerCamera : NetworkBehaviour
             //fixt de warnings waren geen ererors
             GetComponent<Camera>().enabled = false;
             GetComponent<AudioListener>().enabled = false;
-
             return;
         }
+        //ja kan niet rondkijken terwijl je in de inventory bent
+        FindAnyObjectByType<Inventory>().SetPlayerCamera(this);
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
+
     //elke frame word dit gedaan
     private void Update()
     {
-        
+       
         if (!IsOwner)
+        {
+            return;
+        }
+        if (!canLook)
         {
             return;
         }

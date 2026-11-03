@@ -14,6 +14,8 @@ public class PlayerMovement : NetworkBehaviour
     private bool _isGrounded;
 
     public Transform orientation;
+    //can move voor dat je niet kan bewegen wanneer je in de inventory bent
+    public bool canMove = true;
 
     //voor de body te bewegen
     Rigidbody rb;
@@ -27,6 +29,8 @@ public class PlayerMovement : NetworkBehaviour
             //zet playerinput uit van andere player als je niet owner bent
             return;
         }
+        //cant move around while inventory is open
+        FindAnyObjectByType<Inventory>().SetPlayerMovement(this);
         GetComponent<PlayerInput>().enabled = true;
         speedForce = speed;
         //rigidbody koppelen aan variabeln
@@ -37,6 +41,14 @@ public class PlayerMovement : NetworkBehaviour
         if (!IsOwner)
         {
             return;
+        }
+        //als de inventory open is dan kan je niet bewegen (de y as blijf zo zodat als je valt dat je blijft vallen ookal ben je in inventory)
+        if (canMove == false)
+        {
+            rb.linearVelocity = new Vector3(0,rb.linearVelocity.y,0);
+            {
+                return;
+            }
         }
         //vector 3 voor movement
         //vector moet altijd 3 zijn bij movements want 3 cordinaten

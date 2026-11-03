@@ -1,9 +1,6 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
+using System.Linq;
 using UnityEngine;
-using UnityEngine.Assertions.Must;
-using UnityEngine.InputSystem;
-using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 public class Inventory : MonoBehaviour
@@ -16,14 +13,31 @@ public class Inventory : MonoBehaviour
     public GameObject container;
 
     public Image dragIcon;
-
-    
+    //variables so you cant look or walk around while in inventory
+    public PlayerCamera cameraScript;
+    public PlayerMovement movementScript;
 
     private List<Slot> inventorySlots = new List<Slot>();
     private List<Slot> hotbarSlots = new List<Slot>();
     private List<Slot> allSlots = new List<Slot>();
     private Slot draggedSlot = null;
     private bool isDragging = false;
+    private int capacity = 0;
+
+    //Inventory is closed when the game starts
+    void Start()
+    {
+        container.SetActive(false);
+    }
+    //methods so you cant look or walk around while in inventory
+    public void SetPlayerCamera(PlayerCamera camera)
+    {
+        cameraScript = camera;
+    }
+    public void SetPlayerMovement(PlayerMovement movement)
+    {
+        movementScript = movement;
+    }
 
     private void Awake()
     {
@@ -36,25 +50,45 @@ public class Inventory : MonoBehaviour
     //update!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     void Update()
     {
-       if (Input.GetKeyDown(KeyCode.Tab))
+        if (Input.GetKeyDown(KeyCode.Tab))
         {
             container.SetActive(!container.activeInHierarchy);
-            //quicker way of saying if else if 
-            Cursor.lockState = Cursor.lockState == CursorLockMode.Locked ? CursorLockMode.None : CursorLockMode.Locked;
+            //You stop being able to look around as soon as you press tab
+            cameraScript.canLook = !container.activeInHierarchy;
+            //You stop being able to walk around as soon as you press tab
+            movementScript.canMove = !container.activeInHierarchy;
+            if (Cursor.lockState == CursorLockMode.Locked)
+            {
+                Cursor.lockState = CursorLockMode.None;
+            }
+            else
+            {
+                Cursor.lockState = CursorLockMode.Locked;
+            }
             Cursor.visible = !Cursor.visible;
         }
-
-
         StartDrag();
         UpdateDragItemPosition();
         EndDrag();
-
     }
-
-    public void AddItem(ItemSO itemToAdd, int amount)
+    public bool AddItem(ItemSO itemToAdd, int amount)
     {
+        //concat -> try to put items in hotbar first, then inventory slots
+        //first check to see if there are available inventory slots
+        foreach (Slot slot in hotbarSlots.Concat(inventorySlots))
+        {
+            if (slot.HasItem() && slot.GetItem() == itemToAdd)
+            {
+                capacity += itemToAdd.maxStackSize - slot.GetAmount();
+            }
+            else if (slot.HasItem() == false)
+            {
+                capacity += itemToAdd.maxStackSize;
+            }
+        }
         int remaining = amount;
-        foreach (Slot slot in allSlots)
+        //makes stacks
+        foreach (Slot slot in hotbarSlots.Concat(inventorySlots))
         {
             if (slot.HasItem() && slot.GetItem() == itemToAdd)
             {
@@ -68,13 +102,13 @@ public class Inventory : MonoBehaviour
 
                     slot.SetItem(itemToAdd, currentAmount + amountToAdd);
                     remaining -= amountToAdd;
-                    if (remaining >= 0)
-                        return;
+                    if (remaining <= 0)
+                        return true;
                 }
             }
         }
-
-        foreach (Slot slot in allSlots)
+        //fills empty slots
+        foreach (Slot slot in hotbarSlots.Concat(inventorySlots))
         {
             if (!slot.HasItem())
             {
@@ -82,7 +116,10 @@ public class Inventory : MonoBehaviour
                 slot.SetItem(itemToAdd, amountToPlace);
                 remaining -= amountToPlace;
                 if (remaining <= 0)
-                    return;
+                {
+                    return true;
+                }
+
             }
         }
 
@@ -90,6 +127,7 @@ public class Inventory : MonoBehaviour
         {
             Debug.Log("Inventory is full, could not add " + remaining + " of " + itemToAdd.itemName);
         }
+        return remaining <= 0;
     }
     //start drag
     private void StartDrag()
@@ -182,5 +220,5 @@ public class Inventory : MonoBehaviour
             dragIcon.transform.position = Input.mousePosition;
         }
     }
-    
+
 }
