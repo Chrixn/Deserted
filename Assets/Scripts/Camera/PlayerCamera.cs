@@ -32,6 +32,7 @@ public class PlayerCamera : NetworkBehaviour
     //elke frame word dit gedaan
     private void Update()
     {
+        
         if (!IsOwner)
         {
             return;
