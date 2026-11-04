@@ -6,17 +6,30 @@ using UnityEngine.UI;
 public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public bool hovering;
-
     private ItemSO heldItem;
     private int itemAmount;
     private Image iconImage;
     private TextMeshProUGUI amountTxt;
+    public Image backgroundImage;
 
-
+    //gives color to selected slot
+    public void SetSelected(bool selected)
+    {
+        if (selected == true)
+        {
+            backgroundImage.color = Color.lightBlue;
+        }
+        else
+        {
+            backgroundImage.color= Color.white;
+        }
+    }
     private void Awake()
     {
         iconImage = transform.GetChild(0).GetComponent<Image>();
         amountTxt = transform.GetChild(1).GetComponent<TextMeshProUGUI>();
+        //background image for hotbar slots hihglight
+        backgroundImage = GetComponent<Image>();
     }
     public ItemSO GetItem()
     {

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class Inventory : MonoBehaviour
@@ -23,6 +24,7 @@ public class Inventory : MonoBehaviour
     private Slot draggedSlot = null;
     private bool isDragging = false;
     private int capacity = 0;
+    private int selectedHotbarSlot = 0;
 
     //Inventory is closed when the game starts
     void Start()
@@ -38,6 +40,34 @@ public class Inventory : MonoBehaviour
     {
         movementScript = movement;
     }
+    //Hotbarslots selectable with nmbrs 1-6
+    private void SelectedHotbarSlot()
+    {
+        if (Keyboard.current.digit1Key.wasPressedThisFrame)
+        {
+            selectedHotbarSlot = 0;
+        }
+        if (Keyboard.current.digit2Key.wasPressedThisFrame)
+        {
+            selectedHotbarSlot = 1;
+        }
+        if (Keyboard.current.digit3Key.wasPressedThisFrame)
+        {
+            selectedHotbarSlot = 2;
+        }
+        if (Keyboard.current.digit4Key.wasPressedThisFrame)
+        {
+            selectedHotbarSlot = 3;
+        }
+        if (Keyboard.current.digit5Key.wasPressedThisFrame)
+        {
+            selectedHotbarSlot = 4;
+        }
+        if (Keyboard.current.digit6Key.wasPressedThisFrame)
+        {
+            selectedHotbarSlot = 5;
+        }
+    }
 
     private void Awake()
     {
@@ -47,10 +77,20 @@ public class Inventory : MonoBehaviour
         allSlots.AddRange(inventorySlots);
         allSlots.AddRange(hotbarSlots);
     }
+    private void UpdateHotbarSelection()
+    {
+        for (int i = 0; i < hotbarSlots.Count; i++)
+        {
+            hotbarSlots[i].SetSelected(i == selectedHotbarSlot);
+        }
+    }
     //update!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Tab))
+        //selected hotbar slots
+        SelectedHotbarSlot();
+        UpdateHotbarSelection();
+        if (Keyboard.current.tabKey.wasPressedThisFrame)
         {
             container.SetActive(!container.activeInHierarchy);
             //You stop being able to look around as soon as you press tab
@@ -70,6 +110,11 @@ public class Inventory : MonoBehaviour
         StartDrag();
         UpdateDragItemPosition();
         EndDrag();
+    }
+    //
+    public Slot GetSelectedHotbarSlot()
+    {
+        return hotbarSlots[selectedHotbarSlot];
     }
     public bool AddItem(ItemSO itemToAdd, int amount)
     {
@@ -132,7 +177,7 @@ public class Inventory : MonoBehaviour
     //start drag
     private void StartDrag()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             Slot hovered = GetHoveredSlot();
             if (hovered != null && hovered.HasItem())
@@ -150,7 +195,7 @@ public class Inventory : MonoBehaviour
     //end drag
     private void EndDrag()
     {
-        if (Input.GetMouseButtonUp(0) && isDragging)
+        if (Mouse.current.leftButton.wasReleasedThisFrame && isDragging)
         {
             Slot hovered = GetHoveredSlot();
 
@@ -217,7 +262,7 @@ public class Inventory : MonoBehaviour
     {
         if (isDragging)
         {
-            dragIcon.transform.position = Input.mousePosition;
+            dragIcon.transform.position = Mouse.current.position.ReadValue();
         }
     }
 

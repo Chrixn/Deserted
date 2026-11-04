@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
-
 public class Interactor : MonoBehaviour
 {
     public float interactRange = 3f;
@@ -16,7 +15,7 @@ public class Interactor : MonoBehaviour
             //object
             IInteractable interactable = hit.collider.GetComponent<IInteractable>();
 
-            if (interactable != null && interactable.canInteract())
+            if (interactable != null && interactable.canInteract()==true)
             {
                 interactable.Interact(this);
             }
