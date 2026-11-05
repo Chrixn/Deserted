@@ -1,2 +1,20 @@
 fileFormatVersion: 2
 guid: 821ae4be78eda0e46ba13572c50ffdb2
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - testRecipe: {instanceID: 0}
+  - woodItem: {instanceID: 0}
+  - stoneItem: {instanceID: 0}
+  - hotbarObj: {instanceID: 0}
+  - inventorySlotParent: {instanceID: 0}
+  - container: {instanceID: 0}
+  - dragIcon: {instanceID: 0}
+  - cameraScript: {instanceID: 0}
+  - movementScript: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

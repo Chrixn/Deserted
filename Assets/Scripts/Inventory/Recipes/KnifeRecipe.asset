@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d944ad3dffd21d04f86d236969ac3c14, type: 3}
+  m_Name: KnifeRecipe
+  m_EditorClassIdentifier: Assembly-CSharp::Recipe
+  ingredients:
+  - item: {fileID: 11400000, guid: add356b2540e9434ba5438ba80b72211, type: 2}
+    amount: 2
+  - item: {fileID: 11400000, guid: 2b769a5872dc99545ae10ae71cdaa660, type: 2}
+    amount: 1
+  resultItem: {fileID: 11400000, guid: e2eea1697386c474687c560ff837d7ff, type: 2}
+  resultAmount: 1

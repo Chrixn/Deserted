@@ -6,7 +6,6 @@ using UnityEngine.UI;
 
 public class Inventory : MonoBehaviour
 {
-
     public ItemSO woodItem;
     public ItemSO stoneItem;
     public GameObject hotbarObj;
@@ -120,6 +119,7 @@ public class Inventory : MonoBehaviour
     {
         //concat -> try to put items in hotbar first, then inventory slots
         //first check to see if there are available inventory slots
+        capacity = 0;
         foreach (Slot slot in hotbarSlots.Concat(inventorySlots))
         {
             if (slot.HasItem() && slot.GetItem() == itemToAdd)
@@ -130,6 +130,11 @@ public class Inventory : MonoBehaviour
             {
                 capacity += itemToAdd.maxStackSize;
             }
+        }
+        if (capacity < amount)
+        {
+            Debug.Log("Inventory is full, could not add " + amount + " of " + itemToAdd.itemName);
+            return false;
         }
         int remaining = amount;
         //makes stacks
@@ -173,6 +178,67 @@ public class Inventory : MonoBehaviour
             Debug.Log("Inventory is full, could not add " + remaining + " of " + itemToAdd.itemName);
         }
         return remaining <= 0;
+    }
+    public int CountItem(ItemSO item)
+    {
+        int total = 0;
+        foreach (Slot slot in allSlots) // for every slot, foreach goes trough every slot first hotbar and inventory
+        {
+            if (slot.HasItem() && slot.GetItem() == item) //if slot is not empty and it is that item
+            { 
+                //add items to it
+                total += slot.GetAmount();
+            }
+        }
+        //return the total
+        return total;
+    }
+    public void RemoveItem(ItemSO item, int amount)
+    {
+        int remaining = amount;
+        foreach (Slot slot in allSlots)
+        {
+            if (remaining <= 0)
+            {
+                //stops loop
+                break;
+            }
+            if (slot.HasItem() && slot.GetItem() == item)
+            {
+                //chooses the smallest of the two removes from slot 
+                int toRemove = Mathf.Min(remaining, slot.GetAmount());
+                slot.RemoveAmount(toRemove);
+                remaining -= toRemove;
+                //counts how much still needs to go
+            }
+        }
+    }
+    public bool TryCraft(Recipe recipe)
+    {
+        // checks if it is enough
+        foreach (Ingredient ingredient in recipe.ingredients)
+        {
+            if (CountItem(ingredient.item) < ingredient.amount)
+            {
+                return false;
+            }
+        }
+        // removes ingredients
+        foreach (Ingredient ingredient in recipe.ingredients)
+        {
+            RemoveItem(ingredient.item, ingredient.amount);
+        }
+        // adds result
+        if (!AddItem(recipe.resultItem, recipe.resultAmount))
+        {
+            //if it doesnt work return the items
+            foreach (Ingredient ingredient in recipe.ingredients)
+            {
+                AddItem(ingredient.item, ingredient.amount);
+            }
+            return false;
+        }
+        return true;
     }
     //start drag
     private void StartDrag()
