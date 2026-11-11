@@ -6,10 +6,11 @@ public class PlayerMovement : NetworkBehaviour
 {
     //vectors aanmaken voor de movement
     Vector2 _keyInput;
-
+    //animator voor de animations
+    Animator _animator;
     //visable maken in de unity editor
     //2 floats voor de directions 
-    public float speed, jumpForce, speedForce;
+    public float _speed, _jumpForce, _speedForce;
 
     //om te checken als player de grond raakt voor jump
     private bool _isGrounded;
@@ -37,9 +38,10 @@ public class PlayerMovement : NetworkBehaviour
         //cant move around while inventory is open
         FindAnyObjectByType<Inventory>().SetPlayerMovement(this);
         GetComponent<PlayerInput>().enabled = true;
-        speedForce = speed;
+        _speedForce = _speed;
         //rigidbody koppelen aan variabeln
         rb = GetComponent<Rigidbody>();
+        _animator = GetComponentInChildren<Animator>();
     }
     public void FixedUpdate()
     {
@@ -50,6 +52,7 @@ public class PlayerMovement : NetworkBehaviour
         //als de inventory open is dan kan je niet bewegen (de y as blijf zo zodat als je valt dat je blijft vallen ookal ben je in inventory)
         if (canMove == false)
         {
+            _animator.SetFloat("Speed", 0);
             rb.linearVelocity = new Vector3(0,rb.linearVelocity.y,0);
             {
                 return;
@@ -66,8 +69,9 @@ public class PlayerMovement : NetworkBehaviour
 
         //movedirection 
         moveDirection = (forwardMove + rightMove).normalized;
-        //speed bepalen
-        moveDirection *= speedForce;
+        //_speed bepalen
+        moveDirection *= _speedForce;
+        _animator.SetFloat("Speed", _keyInput.magnitude * (_speedForce / _speed));
 
         //doorgeven aan rb
         rb.linearVelocity = new Vector3(moveDirection.x, rb.linearVelocity.y, moveDirection.z);
@@ -94,20 +98,20 @@ public class PlayerMovement : NetworkBehaviour
         if (context.performed && _isGrounded)
         {
             // kracht van 5 toepassen op de rigidbody in de y richting
-            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            rb.AddForce(Vector3.up * _jumpForce, ForceMode.Impulse);
         }
     }
     public void OnSprint(InputAction.CallbackContext context)
     {
         if (context.performed)
         {
-            //speed times de jump speed doen, ook weer visable maken in inspector maakt makkelijker
-            speedForce = speed * 2;
+            //_speed times de jump _speed doen, ook weer visable maken in inspector maakt makkelijker
+            _speedForce = _speed * 2;
         }
         //als de key word losgelaten
         else if (context.canceled)
         {
-            speedForce = speed;
+            _speedForce = _speed;
         }
     }
 }
