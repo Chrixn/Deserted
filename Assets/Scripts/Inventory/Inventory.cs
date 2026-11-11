@@ -205,7 +205,7 @@ public class Inventory : MonoBehaviour
             }
             if (slot.HasItem() && slot.GetItem() == item)
             {
-                //chooses the smallest of the two removes from slot 
+                //chooses the smallest of the two, removes from slot 
                 int toRemove = Mathf.Min(remaining, slot.GetAmount());
                 slot.RemoveAmount(toRemove);
                 remaining -= toRemove;

@@ -1,6 +1,7 @@
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 public class PlayerMovement : NetworkBehaviour
 {
     //vectors aanmaken voor de movement
@@ -28,6 +29,10 @@ public class PlayerMovement : NetworkBehaviour
         {
             //zet playerinput uit van andere player als je niet owner bent
             return;
+        }
+        foreach (Renderer renderer in GetComponentsInChildren<Renderer>())
+        {
+            renderer.shadowCastingMode = ShadowCastingMode.ShadowsOnly;
         }
         //cant move around while inventory is open
         FindAnyObjectByType<Inventory>().SetPlayerMovement(this);
