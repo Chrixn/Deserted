@@ -48,7 +48,11 @@ public class PlayerMovement : NetworkBehaviour
         if (!IsOwner)
         {
             return;
+
         }
+        // Tell the Animator whether the player is on the ground.
+        // The Animator uses this to switch to and from the jump animation.
+        _animator.SetBool("IsGrounded", _isGrounded);
         //als de inventory open is dan kan je niet bewegen (de y as blijf zo zodat als je valt dat je blijft vallen ookal ben je in inventory)
         if (canMove == false)
         {

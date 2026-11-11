@@ -15,7 +15,12 @@ public class PlayerCamera : NetworkBehaviour
     public Transform orientation;
     float xRotation, yRotation;
     public bool canLook = true;
-
+    // Network-synced yaw (left/right rotation) so other players can see this player's model turn.
+    // Everyone can read it, but only the owner (the player who controls this character) can write to it.
+    private NetworkVariable<float> _networkYaw = new NetworkVariable<float>(
+        0f,                                          // starting value
+        NetworkVariableReadPermission.Everyone,      // every client may read the value
+        NetworkVariableWritePermission.Owner);       // only the owning client may change it
     //bij starten
     public override void OnNetworkSpawn()
     {
@@ -39,6 +44,9 @@ public class PlayerCamera : NetworkBehaviour
        
         if (!IsOwner)
         {
+            // Not the owner: apply the yaw received from the owner to this player's orientation,
+            // so the model turns the same way the owner is looking
+            orientation.rotation = Quaternion.Euler(0, _networkYaw.Value, 0);
             return;
         }
         if (!canLook)
@@ -62,6 +70,8 @@ public class PlayerCamera : NetworkBehaviour
         //rotatie van camera en orentatie 
         transform.rotation = Quaternion.Euler(xRotation, yRotation, 0);
         orientation.rotation = Quaternion.Euler(0, yRotation, 0);
+        // Send the current yaw to the network so the other players receive it
+        _networkYaw.Value = yRotation;
 
     }
     public void OnLook(InputAction.CallbackContext context)
