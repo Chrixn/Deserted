@@ -10,10 +10,12 @@ public class PlayerMovement : NetworkBehaviour
     Animator _animator;
     //visable maken in de unity editor
     //2 floats voor de directions 
-    public float _speed, _jumpForce, _speedForce;
+    public float _speed, _jumpForce;
+    private float _speedForce;
 
     //om te checken als player de grond raakt voor jump
     private bool _isGrounded;
+    private bool _isSprinting;
 
     public Transform orientation;
     //can move voor dat je niet kan bewegen wanneer je in de inventory bent
@@ -54,7 +56,7 @@ public class PlayerMovement : NetworkBehaviour
         // The Animator uses this to switch to and from the jump animation.
         _animator.SetBool("IsGrounded", _isGrounded);
         //als de inventory open is dan kan je niet bewegen (de y as blijf zo zodat als je valt dat je blijft vallen ookal ben je in inventory)
-        if (canMove == false)
+        if (!canMove)
         {
             _animator.SetFloat("Speed", 0);
             rb.linearVelocity = new Vector3(0,rb.linearVelocity.y,0);
@@ -62,6 +64,9 @@ public class PlayerMovement : NetworkBehaviour
                 return;
             }
         }
+        //sprintFactor
+        //the question mark is a short if- else statement, that if its true it wil return 2f otherwise it will return 1f
+        float sprintFactor = _isSprinting ? 2f : 1f;
         //vector 3 voor movement
         //vector moet altijd 3 zijn bij movements want 3 cordinaten
         Vector3 moveDirection, forwardMove, rightMove;
@@ -75,8 +80,7 @@ public class PlayerMovement : NetworkBehaviour
         moveDirection = (forwardMove + rightMove).normalized;
         //_speed bepalen
         moveDirection *= _speedForce;
-        _animator.SetFloat("Speed", _keyInput.magnitude * (_speedForce / _speed));
-
+        _animator.SetFloat("Speed", _keyInput.magnitude * sprintFactor);
         //doorgeven aan rb
         rb.linearVelocity = new Vector3(moveDirection.x, rb.linearVelocity.y, moveDirection.z);
     }
@@ -109,13 +113,12 @@ public class PlayerMovement : NetworkBehaviour
     {
         if (context.performed)
         {
-            //_speed times de jump _speed doen, ook weer visable maken in inspector maakt makkelijker
-            _speedForce = _speed * 2;
+            _isSprinting = true;
         }
         //als de key word losgelaten
         else if (context.canceled)
         {
-            _speedForce = _speed;
+            _isSprinting = false;
         }
     }
 }

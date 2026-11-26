@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Netcode;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,7 +11,7 @@ public class PlayerCamera : NetworkBehaviour
     //vector 2 maken voor de sens
     private Vector2 _mouseInput;
     //2 floats voor sensitivty
-    public float sensX, sensY;
+    public float sensX,sensY;
     //voor player orentation
     public Transform orientation;
     float xRotation, yRotation;

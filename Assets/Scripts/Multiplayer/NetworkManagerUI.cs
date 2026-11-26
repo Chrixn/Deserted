@@ -11,17 +11,8 @@ public class NetworkManagerUI : MonoBehaviour
     {
         // () => { ... } is een lambda (naamloze functie) en tegelijk een delegate.
         // Uitleg staat in Notion: Unity > "Knoppen om te hosten en joinen".
-        serverBtn.onClick.AddListener(() =>
-        {
-        NetworkManager.Singleton.StartServer();
-        });
-        hostBtn.onClick.AddListener(() =>
-        {
-        NetworkManager.Singleton.StartHost();
-        });
-        clientBtn.onClick.AddListener(() =>
-        {
-        NetworkManager.Singleton.StartClient();
-        });
+        hostBtn.onClick.AddListener(() => NetworkManager.Singleton.StartHost());
+        hostBtn.onClick.AddListener(() => NetworkManager.Singleton.StartHost());
+        clientBtn.onClick.AddListener(() =>NetworkManager.Singleton.StartClient());
     }
 }
