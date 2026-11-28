@@ -11,7 +11,6 @@ public class PlayerMovement : NetworkBehaviour
     //visable maken in de unity editor
     //2 floats voor de directions 
     public float _speed, _jumpForce;
-    private float _speedForce;
 
     //om te checken als player de grond raakt voor jump
     private bool _isGrounded;
@@ -40,7 +39,6 @@ public class PlayerMovement : NetworkBehaviour
         //cant move around while inventory is open
         FindAnyObjectByType<Inventory>().SetPlayerMovement(this);
         GetComponent<PlayerInput>().enabled = true;
-        _speedForce = _speed;
         //rigidbody koppelen aan variabeln
         rb = GetComponent<Rigidbody>();
         _animator = GetComponentInChildren<Animator>();
@@ -59,7 +57,7 @@ public class PlayerMovement : NetworkBehaviour
         if (!canMove)
         {
             _animator.SetFloat("Speed", 0);
-            rb.linearVelocity = new Vector3(0,rb.linearVelocity.y,0);
+            rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
             {
                 return;
             }
@@ -79,7 +77,8 @@ public class PlayerMovement : NetworkBehaviour
         //movedirection 
         moveDirection = (forwardMove + rightMove).normalized;
         //_speed bepalen
-        moveDirection *= _speedForce;
+        // base speed times sprint factor (1 = walking, 2 = sprinting)
+        moveDirection *= _speed * sprintFactor;
         _animator.SetFloat("Speed", _keyInput.magnitude * sprintFactor);
         //doorgeven aan rb
         rb.linearVelocity = new Vector3(moveDirection.x, rb.linearVelocity.y, moveDirection.z);

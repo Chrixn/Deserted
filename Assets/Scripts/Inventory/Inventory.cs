@@ -40,6 +40,11 @@ public class Inventory : MonoBehaviour
     {
         movementScript = movement;
     }
+    // Called by the local player's ItemDropper when it spawns
+    public void SetItemDropper(ItemDropper dropper)
+    {
+        itemDropper = dropper;
+    }
     //Hotbarslots selectable with nmbrs 1-6
     private void SelectedHotbarSlot()
     {
@@ -71,8 +76,6 @@ public class Inventory : MonoBehaviour
 
     private void Awake()
     {
-        itemDropper = GetComponent<ItemDropper>();
-
         inventorySlots.AddRange(inventorySlotParent.GetComponentsInChildren<Slot>());
         hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<Slot>());
 
@@ -109,24 +112,24 @@ public class Inventory : MonoBehaviour
             }
             Cursor.visible = !Cursor.visible;
         }
-        //dropping the item
-        if (Keyboard.current.qKey.wasPressedThisFrame)
+        // Drop the selected item (only when the inventory is closed)
+        if (Keyboard.current.qKey.wasPressedThisFrame && !container.activeInHierarchy)
         {
-            //getting the selected hotbar slot
-            Slot selectedSlot = GetSelectedHotbarSlot();
-            if (selectedSlot.HasItem())
+            if (itemDropper == null || cameraScript == null)
             {
-                ItemSO item = selectedSlot.GetItem();
-                if (item.itemPrefab != null)
+                Debug.LogError("Inventory: itemDropper or cameraScript is not set!");
+            }
+            else
+            {
+                Slot selectedSlot = GetSelectedHotbarSlot();
+                if (selectedSlot.HasItem() && selectedSlot.GetItem().itemPrefab != null)
                 {
-                    Vector3 dropPosition = transform.position + transform.forward * 1.5f;
-                    itemDropper.DropItem(item, dropPosition);
-                    selectedSlot.RemoveAmount(1);
+                    // Drop in front of the camera, not at the UI object's position
+                    Transform cam = cameraScript.transform;
+                    Vector3 dropPosition = cam.position + cam.forward * 1.5f;
 
-                    if (selectedSlot.GetAmount() <= 0)
-                    {
-                        selectedSlot.ClearSlot();
-                    }
+                    itemDropper.DropItem(selectedSlot.GetItem(), dropPosition);
+                    selectedSlot.RemoveAmount(1); // RemoveAmount already clears the slot at 0
                 }
             }
         }
@@ -209,7 +212,7 @@ public class Inventory : MonoBehaviour
         foreach (Slot slot in allSlots) // for every slot, foreach goes trough every slot first hotbar and inventory
         {
             if (slot.HasItem() && slot.GetItem() == item) //if slot is not empty and it is that item
-            { 
+            {
                 //add items to it
                 total += slot.GetAmount();
             }

@@ -4,6 +4,13 @@ using UnityEngine;
 public class ItemDropper : NetworkBehaviour
 {
     public ItemSO[] availableItems;
+
+    public override void OnNetworkSpawn()
+    {
+        // Only the owner (the local player) registers with the inventory UI
+        if (!IsOwner) return;
+        FindAnyObjectByType<Inventory>().SetItemDropper(this);
+    }
     public void DropItem(ItemSO item, Vector3 dropPosition)
     {
         DropItemServerRpc(item.name, dropPosition);
