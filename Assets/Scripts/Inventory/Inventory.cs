@@ -20,6 +20,7 @@ public class Inventory : MonoBehaviour
     private List<Slot> inventorySlots = new List<Slot>();
     private List<Slot> hotbarSlots = new List<Slot>();
     private List<Slot> allSlots = new List<Slot>();
+    private ItemDropper itemDropper;
     private Slot draggedSlot = null;
     private bool isDragging = false;
     private int capacity = 0;
@@ -70,6 +71,8 @@ public class Inventory : MonoBehaviour
 
     private void Awake()
     {
+        itemDropper = GetComponent<ItemDropper>();
+
         inventorySlots.AddRange(inventorySlotParent.GetComponentsInChildren<Slot>());
         hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<Slot>());
 
@@ -105,6 +108,27 @@ public class Inventory : MonoBehaviour
                 Cursor.lockState = CursorLockMode.Locked;
             }
             Cursor.visible = !Cursor.visible;
+        }
+        //dropping the item
+        if (Keyboard.current.qKey.wasPressedThisFrame)
+        {
+            //getting the selected hotbar slot
+            Slot selectedSlot = GetSelectedHotbarSlot();
+            if (selectedSlot.HasItem())
+            {
+                ItemSO item = selectedSlot.GetItem();
+                if (item.itemPrefab != null)
+                {
+                    Vector3 dropPosition = transform.position + transform.forward * 1.5f;
+                    itemDropper.DropItem(item, dropPosition);
+                    selectedSlot.RemoveAmount(1);
+
+                    if (selectedSlot.GetAmount() <= 0)
+                    {
+                        selectedSlot.ClearSlot();
+                    }
+                }
+            }
         }
         StartDrag();
         UpdateDragItemPosition();

@@ -15,5 +15,5 @@ MonoBehaviour:
   itemName: Stone
   icon: {fileID: 21300000, guid: 86d54ee7758c22c4d841af6c96414052, type: 3}
   maxStackSize: 1
-  itemPrefab: {fileID: 0}
+  itemPrefab: {fileID: 667003436743561725, guid: 717fbc92c61e3ba45b7497fadeb8a841, type: 3}
   handItemPrefab: {fileID: 0}

@@ -111,7 +111,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoneInteraction
   ShowTopMostFoldoutHeaderGroup: 1
-  stoneItem: {fileID: 0}
+  stoneItem: {fileID: 11400000, guid: add356b2540e9434ba5438ba80b72211, type: 2}
   amount: 1
 --- !u!65 &8124939543793490568
 BoxCollider:
