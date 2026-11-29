@@ -10,7 +10,6 @@ public class NetworkManagerUI : MonoBehaviour
     private void Awake()
     {
         // () => { ... } is een lambda (naamloze functie) en tegelijk een delegate.
-        // Uitleg staat in Notion: Unity > "Knoppen om te hosten en joinen".
         hostBtn.onClick.AddListener(() => NetworkManager.Singleton.StartHost());
         hostBtn.onClick.AddListener(() => NetworkManager.Singleton.StartHost());
         clientBtn.onClick.AddListener(() =>NetworkManager.Singleton.StartClient());

@@ -87,8 +87,6 @@ public class HeldItem : NetworkBehaviour
         {
             // other players see the item in the hand of the model
             currentItem = Instantiate(item.handItemPrefab, handSlot);
-            // the prefab root still has its old scene position, so put it on the bone
-            currentItem.transform.localPosition = Vector3.zero;
         }
 
         // the held item is only for show: remove colliders and rigidbodies so it can't push the player

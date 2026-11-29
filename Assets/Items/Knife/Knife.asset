@@ -17,3 +17,6 @@ MonoBehaviour:
   maxStackSize: 1
   itemPrefab: {fileID: 901808453231987474, guid: 43f03792ed13a864fbf21c3a2d50ce53, type: 3}
   handItemPrefab: {fileID: 901808453231987474, guid: 92d340d441a702d49b59c3a615b97758, type: 3}
+  viewPosition: {x: 0.55, y: -0.33, z: 0.82}
+  viewRotation: {x: -14, y: 176.3, z: 100}
+  viewScale: 1
