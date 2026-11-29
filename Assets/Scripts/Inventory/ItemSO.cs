@@ -9,4 +9,8 @@ public class ItemSO : ScriptableObject
     public GameObject itemPrefab;
     //item that you hold  in hand
     public GameObject handItemPrefab;
+
+    public Vector3 viewPosition = new Vector3(0.3f, -0.3f, 0.5f);
+    public Vector3 viewRotation;
+    public float viewScale = 1f;
 }
