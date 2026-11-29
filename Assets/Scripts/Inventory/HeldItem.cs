@@ -54,6 +54,15 @@ public class HeldItem : NetworkBehaviour
             Debug.Log("Show: no handItemPrefab for this item");
             return;
         }
+        // the held item is only for show: remove colliders and rigidbodies so it can't push the player
+        foreach (Collider col in currentItem.GetComponentsInChildren<Collider>())
+        {
+            Destroy(col);
+        }
+        foreach (Rigidbody body in currentItem.GetComponentsInChildren<Rigidbody>())
+        {
+            Destroy(body);
+        }
 
         //spawn the new item as a child of the end slot
         currentItem = Instantiate(availableItems[index].handItemPrefab, handSlot);

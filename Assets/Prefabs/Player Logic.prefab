@@ -1723,7 +1723,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1569036329
+  GlobalObjectIdHash: 3546857420
   InScenePlacedSourceGlobalObjectIdHash: 3546857420
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -1849,7 +1849,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeldItem
   ShowTopMostFoldoutHeaderGroup: 1
   handSlot: {fileID: 0}
-  availableItems: []
+  availableItems:
+  - {fileID: 11400000, guid: add356b2540e9434ba5438ba80b72211, type: 2}
+  - {fileID: 11400000, guid: 2b769a5872dc99545ae10ae71cdaa660, type: 2}
+  - {fileID: 11400000, guid: e2eea1697386c474687c560ff837d7ff, type: 2}
 --- !u!1 &4633767136181586094
 GameObject:
   m_ObjectHideFlags: 0
