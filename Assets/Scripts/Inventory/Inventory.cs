@@ -21,6 +21,8 @@ public class Inventory : MonoBehaviour
     private List<Slot> hotbarSlots = new List<Slot>();
     private List<Slot> allSlots = new List<Slot>();
     private ItemDropper itemDropper;
+    private HeldItem heldItem;
+    private ItemSO lastHeld;
     private Slot draggedSlot = null;
     private bool isDragging = false;
     private int capacity = 0;
@@ -44,6 +46,11 @@ public class Inventory : MonoBehaviour
     public void SetItemDropper(ItemDropper dropper)
     {
         itemDropper = dropper;
+    }
+    // Called by the local player's HeldItem when it spawns
+    public void SetHeldItem(HeldItem held)
+    {
+        heldItem = held;
     }
     //Hotbarslots selectable with nmbrs 1-6
     private void SelectedHotbarSlot()
@@ -132,6 +139,13 @@ public class Inventory : MonoBehaviour
                     selectedSlot.RemoveAmount(1); // RemoveAmount already clears the slot at 0
                 }
             }
+        }
+        // tell the hand what is selected, but only when it changed
+        ItemSO selected = GetSelectedHotbarSlot().GetItem();
+        if (selected != lastHeld && heldItem != null)
+        {
+            lastHeld = selected;
+            heldItem.SetHeld(selected);
         }
         StartDrag();
         UpdateDragItemPosition();

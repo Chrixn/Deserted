@@ -15,5 +15,5 @@ MonoBehaviour:
   itemName: Knife
   icon: {fileID: -8379906263854062348, guid: 3f724e71a2f7baa488e8db6684fcc2df, type: 3}
   maxStackSize: 1
-  itemPrefab: {fileID: 919132149155446097, guid: 33e0efdfca4f5d446b4f151bff45412c, type: 3}
-  handItemPrefab: {fileID: 0}
+  itemPrefab: {fileID: 901808453231987474, guid: 43f03792ed13a864fbf21c3a2d50ce53, type: 3}
+  handItemPrefab: {fileID: 901808453231987474, guid: 92d340d441a702d49b59c3a615b97758, type: 3}

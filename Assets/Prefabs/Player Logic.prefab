@@ -1493,6 +1493,7 @@ GameObject:
   - component: {fileID: 3583081643523392334}
   - component: {fileID: 210974065616306826}
   - component: {fileID: -1914782872608192095}
+  - component: {fileID: -7769419637548516492}
   m_Layer: 0
   m_Name: Player Logic
   m_TagString: Untagged
@@ -1722,7 +1723,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3546857420
+  GlobalObjectIdHash: 1569036329
   InScenePlacedSourceGlobalObjectIdHash: 3546857420
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -1834,6 +1835,21 @@ MonoBehaviour:
   - {fileID: 11400000, guid: add356b2540e9434ba5438ba80b72211, type: 2}
   - {fileID: 11400000, guid: 2b769a5872dc99545ae10ae71cdaa660, type: 2}
   - {fileID: 11400000, guid: e2eea1697386c474687c560ff837d7ff, type: 2}
+--- !u!114 &-7769419637548516492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4551709117888301037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4ce987daddf1754ca683f0e6de06c6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeldItem
+  ShowTopMostFoldoutHeaderGroup: 1
+  handSlot: {fileID: 0}
+  availableItems: []
 --- !u!1 &4633767136181586094
 GameObject:
   m_ObjectHideFlags: 0
@@ -2524,6 +2540,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7391223fc79dba849a4e824305726faf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactor
+  ShowTopMostFoldoutHeaderGroup: 1
   interactRange: 3
 --- !u!1 &7303627895544397578
 GameObject:

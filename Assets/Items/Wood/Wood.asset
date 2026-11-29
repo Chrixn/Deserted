@@ -16,4 +16,4 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 1952816629d55d042bef24d6b8b27c8b, type: 3}
   maxStackSize: 10
   itemPrefab: {fileID: 1353631777265525041, guid: 0aed024ec79740b48bee226e1038de1c, type: 3}
-  handItemPrefab: {fileID: 0}
+  handItemPrefab: {fileID: 1353631777265525041, guid: 01d2b4fba73caaa4bacf5bee7bf654c5, type: 3}
