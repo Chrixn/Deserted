@@ -1,5 +1,5 @@
 using Unity.Netcode;
-public class InteractionsInteraction : NetworkBehaviour, IInteractable
+public class Interactions : NetworkBehaviour, IInteractable
 {
     private bool _pickedUp = false;
 
