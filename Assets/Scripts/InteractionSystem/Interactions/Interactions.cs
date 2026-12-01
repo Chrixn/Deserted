@@ -1,9 +1,9 @@
 using Unity.Netcode;
-public class StoneInteraction : NetworkBehaviour, IInteractable
+public class InteractionsInteraction : NetworkBehaviour, IInteractable
 {
     private bool _pickedUp = false;
 
-    public ItemSO stoneItem;
+    public ItemSO _Item;
     public int amount = 1;
 
     public bool canInteract()
@@ -25,7 +25,7 @@ public class StoneInteraction : NetworkBehaviour, IInteractable
         }
         _pickedUp = true;
         //
-        AddStoneRpc(new RpcParams
+        AddInteractionsRpc(new RpcParams
         {
             Send = new RpcSendParams
             {
@@ -35,15 +35,15 @@ public class StoneInteraction : NetworkBehaviour, IInteractable
     }
     //adds object to inventory of correct person
     [Rpc(SendTo.SpecifiedInParams)]
-    private void AddStoneRpc(RpcParams rpcParams= default)
+    private void AddInteractionsRpc(RpcParams rpcParams= default)
     {
         //looks for players inventory
         Inventory inventory = FindAnyObjectByType<Inventory>();
         //adds object
-        bool addedObject = inventory != null && inventory.AddItem(stoneItem, amount);
+        bool addedObject = inventory != null && inventory.AddItem(_Item, amount);
         PickupResultRpc(addedObject);
     }
-    //checks if inventory accepted stone and removes it (despawn) if it has been accepted
+    //checks if inventory accepted Interactions and removes it (despawn) if it has been accepted
     [Rpc(SendTo.Server)]
     private void PickupResultRpc(bool addedObject)
     {
