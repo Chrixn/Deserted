@@ -1265,7 +1265,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
@@ -1494,9 +1494,11 @@ GameObject:
   - component: {fileID: 210974065616306826}
   - component: {fileID: -1914782872608192095}
   - component: {fileID: -7769419637548516492}
+  - component: {fileID: 2371591984060855627}
+  - component: {fileID: 6904068696355012754}
   m_Layer: 0
   m_Name: Player Logic
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1853,6 +1855,43 @@ MonoBehaviour:
   - {fileID: 11400000, guid: add356b2540e9434ba5438ba80b72211, type: 2}
   - {fileID: 11400000, guid: 2b769a5872dc99545ae10ae71cdaa660, type: 2}
   - {fileID: 11400000, guid: e2eea1697386c474687c560ff837d7ff, type: 2}
+--- !u!114 &2371591984060855627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4551709117888301037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a28833ee81cfbc4f8d374da2fd187c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  healthBar: {fileID: 0}
+  invulnerabilityDuration: 1
+--- !u!136 &6904068696355012754
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4551709117888301037}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 1.5, z: 0}
 --- !u!1 &4633767136181586094
 GameObject:
   m_ObjectHideFlags: 0

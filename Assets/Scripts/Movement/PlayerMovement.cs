@@ -22,7 +22,6 @@ public class PlayerMovement : NetworkBehaviour
 
     //voor de body te bewegen
     Rigidbody rb;
-
     //on network spawn ipv start 
     public override void OnNetworkSpawn()
     {
